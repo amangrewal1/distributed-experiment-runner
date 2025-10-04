@@ -1,0 +1,5 @@
+click>=8.1
+pyyaml>=6.0
+pydantic>=2.4
+rich>=13.7
+filelock>=3.13
