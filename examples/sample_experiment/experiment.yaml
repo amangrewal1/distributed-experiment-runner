@@ -1,0 +1,17 @@
+base:
+  name: mnist_mlp
+  description: "MNIST MLP with hyperparameter sweep"
+  command: "python examples/sample_experiment/train.py --cfg {cfg} --out {artifacts_dir}"
+  workdir: "."
+  resources:
+    gpus: 0       # CPU demo
+    cpu_cores: 2
+    memory_gb: 4
+  artifacts_dir: "runs/{name}/{run_id}"
+  params:
+    epochs: 3
+    batch_size: 64
+
+sweep:
+  lr: [1.0e-3, 5.0e-3, 1.0e-2]
+  hidden: [64, 128]
